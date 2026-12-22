@@ -26,7 +26,18 @@ Um sistema para acompanhar hábitos fitness (treino, água e sono) que permite d
   - `campos` (um objeto com `nome`, `tipo` e `meta`, atualizado por um único `onChange`) e `erros` moram no `FormHabito`, porque só o formulário usa o que está digitado.
 
 ## Link do Figma
-(em casa: cole aqui o link de compartilhamento)
+https://www.figma.com/design/69oscDi6UVCbxzNqycZ8tk/Projeto-2---Raul-Henrique?node-id=0-1&t=7EQMTOyC5r50PAJg-1
+
+Fluxo principal (no Present, começa em "1 Hábitos"): clicar no campo Nome → preencher e clicar em "Cadastrar hábito" → lista com aviso de sucesso → "Remover" → confirmação com o nome do hábito → lista com aviso de remoção. O título do cabeçalho volta ao início e o botão "Cancelar" volta para a lista. Também há os quatro estados da lista (vazio, carregando, erro, sucesso) e os frames dos problemas 1 (erro junto do campo) e 3 (data no futuro).
 
 ## Teste com uma pessoa
-(em casa: quem testou e dois pontos em que ela travou)
+
+**Tarefa dada, sem explicação:** "cadastre um hábito e depois remova".
+
+**Resultado:** a tarefa foi concluída pelo caminho esperado, em 5 cliques (campo Nome → Cadastrar hábito → Remover na linha "Meditação" → Remover na confirmação → lista com o aviso "removido").
+
+**Dois pontos em que travou:**
+1. **Cliques sem resposta antes de digitar.** Na tela 1, o botão "Cadastrar hábito" (desabilitado), o Tipo e a Meta não respondem; só o campo Nome leva à tela 2. A dica "Preencha o nome para liberar o botão." existe, mas não explica por que o clique não faz nada.
+2. **Remover só funciona em uma linha.** Na tela 3, só o Remover da linha "Meditação" abre a confirmação. Quem tenta remover "Academia", "Beber água" ou "Dormir bem" acha que o protótipo quebrou.
+
+**O que isso muda no projeto:** no React, o botão desabilitado já tem a dica ao lado, e o Remover existe em todas as linhas. A trava 2 é uma limitação só do protótipo (um frame de confirmação por hábito). A trava 1 reforça manter a dica visível junto do botão.
