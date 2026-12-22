@@ -13,7 +13,7 @@ Um sistema para acompanhar hábitos fitness (treino, água e sono) que permite d
 ## Os três problemas do Projeto 1 que este projeto resolve
 | # | Problema (do REL_HEURISTICA.md) | Heurística | Gravidade | Como resolvo |
 |---|---|---|---|---|
-| 1 | Erros de formulário aparecem num quadro no canto da tela, longe do campo, e o campo não é marcado | 9 (diagnosticar o erro); WCAG 3.3.1 | 3 | **Já resolvido no código de hoje** (`frontend/`): cada campo mostra a sua frase de erro logo abaixo (`invalid-feedback`), com `aria-invalid` e `aria-describedby`, e o foco vai para o primeiro campo com erro. O aviso do topo só resume ("Corrija os campos destacados") |
+| 1 | Erros de formulário aparecem num quadro no canto da tela, longe do campo, e o campo não é marcado | 9 (diagnosticar o erro); WCAG 3.3.1 | 3 | **Já resolvido no código de hoje** (`frontend/`): cada campo mostra a sua frase de erro logo abaixo (`invalid-feedback`), com `aria-invalid` e `aria-describedby`, e o foco vai para o primeiro campo com erro (nome repetido, meta inválida). O aviso do topo só resume ("Corrija os campos destacados"). Extra: o botão "Cadastrar hábito" fica desabilitado enquanto o nome está vazio, com a dica "Preencha o nome para liberar o botão." |
 | 2 | O resumo e o painel "Hoje" ficam em branco, sem explicação, enquanto a API demora ou quando ela cai | 1 (status do sistema); SPA (estado de carregamento) | 2 | No protótipo, o painel Hoje e o resumo têm os quatro estados (carregando, erro com "Tentar de novo", vazio e sucesso). No código, entra com a API na Semana 9 |
 | 3 | O formulário de registro aceita data no futuro (01/01/2030) | 5 (prevenção de erros) | 2 | O campo Data só aceita até hoje (`max`) e a regra também valida no serviço. Entra com a tela de Registros |
 
@@ -23,7 +23,7 @@ Um sistema para acompanhar hábitos fitness (treino, água e sono) que permite d
 - Componentes: `App`, `Cabecalho`, `Aviso`, `FormHabito`, `ListaHabitos`, `ItemHabito`.
 - Estado e onde ele mora:
   - `habitos` (a lista) e `aviso` (o resultado da última ação) moram no `App`, porque o formulário e a lista precisam da lista (o `App` é o pai comum dos dois).
-  - `nome`, `tipo`, `meta` e `erros` moram no `FormHabito`, porque só o formulário usa o que está digitado.
+  - `campos` (um objeto com `nome`, `tipo` e `meta`, atualizado por um único `onChange`) e `erros` moram no `FormHabito`, porque só o formulário usa o que está digitado.
 
 ## Link do Figma
 (em casa: cole aqui o link de compartilhamento)
