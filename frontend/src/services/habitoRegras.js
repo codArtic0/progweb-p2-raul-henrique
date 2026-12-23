@@ -3,13 +3,17 @@
 
 // O tipo define a unidade da meta: treino e sono em minutos, água em ml.
 export const TIPOS = {
-  treino: { rotulo: 'Treino', unidade: 'min' },
-  agua: { rotulo: 'Água', unidade: 'ml' },
-  sono: { rotulo: 'Sono', unidade: 'min' },
+  treino: { rotulo: 'Treino', unidade: 'min', icone: 'halter' },
+  agua: { rotulo: 'Água', unidade: 'ml', icone: 'gota' },
+  sono: { rotulo: 'Sono', unidade: 'min', icone: 'lua' },
 };
 
-export function formatarMeta(habito) {
-  return `${habito.meta} ${TIPOS[habito.tipo].unidade}`;
+// sono: 480 → "8h00" · treino: 45 → "45 min" · água: 2000 → "2000 ml"
+export function formatarMeta({ tipo, meta }) {
+  if (tipo === 'sono' && meta >= 60) {
+    return `${Math.floor(meta / 60)}h${String(Math.round(meta % 60)).padStart(2, '0')}`;
+  }
+  return `${meta} ${TIPOS[tipo].unidade}`;
 }
 
 // Confere os campos e devolve um objeto com uma frase por campo errado.

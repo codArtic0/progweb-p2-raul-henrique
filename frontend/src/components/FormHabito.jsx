@@ -78,9 +78,8 @@ export default function FormHabito({ onCadastrar }) {
         {erros.tipo && <div id="hab-tipo-erro" className="invalid-feedback">{erros.tipo}</div>}
       </div>
       <div className="mb-3">
-        <label htmlFor="hab-meta" className="form-label">
-          Meta por dia ({TIPOS[campos.tipo]?.unidade})
-        </label>
+        <label htmlFor="hab-meta" className="form-label">Meta por dia</label>
+        <div className="input-group has-validation">
         <input
           id="hab-meta"
           name="meta"
@@ -92,7 +91,9 @@ export default function FormHabito({ onCadastrar }) {
           value={campos.meta}
           onChange={handleChange}
         />
+        <span className="input-group-text">{TIPOS[campos.tipo]?.unidade}</span>
         {erros.meta && <div id="hab-meta-erro" className="invalid-feedback">{erros.meta}</div>}
+        </div>
       </div>
       <button
         type="submit"

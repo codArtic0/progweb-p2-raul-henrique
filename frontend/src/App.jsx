@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Aviso from './components/Aviso.jsx';
 import Cabecalho from './components/Cabecalho.jsx';
 import FormHabito from './components/FormHabito.jsx';
@@ -11,6 +11,13 @@ export default function App() {
   // Mora aqui porque o formulário e a lista precisam dele: é o pai comum dos dois.
   const [habitos, setHabitos] = useState(habitosIniciais);
   const [aviso, setAviso] = useState(null); // null ou { tipo, texto }
+
+  // O aviso é flutuante: some sozinho depois de alguns segundos.
+  useEffect(() => {
+    if (!aviso) return undefined;
+    const t = setTimeout(() => setAviso(null), 6000);
+    return () => clearTimeout(t);
+  }, [aviso]);
 
   // Devolve um objeto com um erro por campo. Objeto vazio = cadastrou.
   function cadastrar(campos) {
@@ -37,16 +44,16 @@ export default function App() {
   return (
     <>
       <Cabecalho
-        titulo="TrackerFit · Hábitos"
+        titulo="Hábitos"
         subtitulo="O que você acompanha e a meta de cada dia"
       />
-      <main className="container">
+      <main id="conteudo" className="container" tabIndex={-1}>
         <Aviso aviso={aviso} />
-        <div className="row g-4">
+        <div className="row g-4 secao">
           <section className="col-lg-4" aria-labelledby="titulo-form">
-            <div className="card shadow-sm">
+            <div className="card">
               <div className="card-header">
-                <h2 id="titulo-form" className="h5 mb-0">Novo hábito</h2>
+                <h2 id="titulo-form" className="h6 mb-0">Novo hábito</h2>
               </div>
               <div className="card-body">
                 <FormHabito onCadastrar={cadastrar} />
@@ -54,9 +61,9 @@ export default function App() {
             </div>
           </section>
           <section className="col-lg-8" aria-labelledby="titulo-lista">
-            <div className="card shadow-sm">
+            <div className="card">
               <div className="card-header">
-                <h2 id="titulo-lista" className="h5 mb-0">
+                <h2 id="titulo-lista" className="h6 mb-0">
                   Hábitos ({habitos.length})
                 </h2>
               </div>

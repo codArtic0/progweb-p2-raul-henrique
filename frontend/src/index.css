@@ -1,7 +1,10 @@
-/* O Bootstrap cuida do resto. Aqui fica só o que é nosso. */
+/* O Bootstrap, o tema.css e o style.css (iguais aos do Projeto 1) cuidam do resto. */
 
 /* Semana 6: o foco do teclado tem de aparecer. */
 :focus-visible {
-  outline: 3px solid #21295c;
+  outline: 2px solid var(--destaque);
   outline-offset: 2px;
 }
+
+/* O caption e os textos só para leitor de tela não podem gerar barra de rolagem vertical. */
+.table-responsive { overflow-y: hidden; }
